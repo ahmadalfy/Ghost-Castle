@@ -2,8 +2,8 @@
 
 A family-friendly, spooky-fun multiplayer web board game inspired by the classic 1985 **Ghost Castle** board game — featuring an interactive **3D Three.js Castle**, a crisp **2D Illustrated Board**, and three visual styles (**Modern**, **1985 Classic**, and **Scary Realistic**). Built to run on a single screen (Pass-and-Play), across phones/tablets/TVs, or **Hybrid Mode** hosted on a **Raspberry Pi**.
 
-- **Repository:** https://github.com/ahmadalfy/ghost-castle-3d
-- **Container Image:** `ghcr.io/ahmadalfy/ghost-castle-3d:latest`
+- **Repository:** https://github.com/ahmadalfy/Ghost-Castle
+- **Container Image:** `ghcr.io/ahmadalfy/ghost-castle:latest`
 
 ## Features
 - **Multi-Device Lobby + Hybrid Mode + 30s Auto-Roll Timer:** Browse active castle sessions, create/join rooms with a 4-letter code, add local co-players sharing one screen (`+ Add Local Player`), and never stall a turn thanks to the server-authoritative 30-second countdown.
@@ -16,8 +16,8 @@ A family-friendly, spooky-fun multiplayer web board game inspired by the classic
 
 ## Run Locally (Development)
 ```bash
-git clone https://github.com/ahmadalfy/ghost-castle-3d.git
-cd ghost-castle-3d
+git clone git@github.com:ahmadalfy/Ghost-Castle.git
+cd Ghost-Castle
 npm install
 npm run build
 npm start
@@ -39,7 +39,7 @@ npm run dev
 ```yaml
 services:
   ghost-castle:
-    image: ghcr.io/ahmadalfy/ghost-castle-3d:latest
+    image: ghcr.io/ahmadalfy/ghost-castle:latest
     container_name: ghost-castle-3d
     restart: unless-stopped
     ports:

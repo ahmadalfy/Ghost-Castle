@@ -4,10 +4,10 @@
   "version": "1.0.0",
   "license": "MIT",
   "author": "Ahmad Alfy (https://github.com/ahmadalfy)",
-  "homepage": "https://github.com/ahmadalfy/ghost-castle-3d",
+  "homepage": "https://github.com/ahmadalfy/Ghost-Castle",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ahmadalfy/ghost-castle-3d.git"
+    "url": "git@github.com:ahmadalfy/Ghost-Castle.git"
   },
   "type": "module",
   "scripts": {
