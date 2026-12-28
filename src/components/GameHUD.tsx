@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Camera,
   HelpCircle,
@@ -6,6 +6,8 @@ import {
   Volume2,
   VolumeX,
   Music,
+  Maximize2,
+  Minimize2,
   Dices,
   Crosshair,
   X,
@@ -57,6 +59,50 @@ export const GameHUD: React.FC<GameHUDProps> = ({
   onRestartSetup,
 }) => {
   const rulesDialogRef = useRef<HTMLDialogElement | null>(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [canFullscreen, setCanFullscreen] = useState(false);
+
+  useEffect(() => {
+    const docEl = document.documentElement as HTMLElement & {
+      webkitRequestFullscreen?: () => Promise<void> | void;
+    };
+    setCanFullscreen(
+      Boolean(docEl.requestFullscreen || docEl.webkitRequestFullscreen)
+    );
+
+    const onFsChange = () => {
+      const doc = document as Document & { webkitFullscreenElement?: Element | null };
+      setIsFullscreen(Boolean(document.fullscreenElement || doc.webkitFullscreenElement));
+    };
+    document.addEventListener('fullscreenchange', onFsChange);
+    document.addEventListener('webkitfullscreenchange', onFsChange);
+    return () => {
+      document.removeEventListener('fullscreenchange', onFsChange);
+      document.removeEventListener('webkitfullscreenchange', onFsChange);
+    };
+  }, []);
+
+  const handleToggleFullscreen = async () => {
+    const doc = document as Document & {
+      webkitFullscreenElement?: Element | null;
+      webkitExitFullscreen?: () => Promise<void> | void;
+    };
+    const docEl = document.documentElement as HTMLElement & {
+      webkitRequestFullscreen?: () => Promise<void> | void;
+    };
+    try {
+      if (document.fullscreenElement || doc.webkitFullscreenElement) {
+        if (document.exitFullscreen) await document.exitFullscreen();
+        else if (doc.webkitExitFullscreen) await doc.webkitExitFullscreen();
+      } else {
+        if (docEl.requestFullscreen) await docEl.requestFullscreen();
+        else if (docEl.webkitRequestFullscreen) await docEl.webkitRequestFullscreen();
+      }
+    } catch {
+      // Ignore if user/browser disallows fullscreen
+    }
+  };
+
   const currentPlayer = gameState.players[gameState.currentPlayerIndex];
   const canAct = gameState.phase === 'waiting_roll' && (!isOnline || isMyTurn);
 
@@ -155,6 +201,16 @@ export const GameHUD: React.FC<GameHUDProps> = ({
                   <Camera size={18} />
                 </button>
               </>
+            )}
+            {canFullscreen && (
+              <button
+                type="button"
+                className="icon-btn"
+                title={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
+                onClick={handleToggleFullscreen}
+              >
+                {isFullscreen ? <Minimize2 size={18} /> : <Maximize2 size={18} />}
+              </button>
             )}
             <button
               type="button"

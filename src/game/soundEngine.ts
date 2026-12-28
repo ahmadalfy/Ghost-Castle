@@ -1,4 +1,5 @@
 import { RoomId } from './types';
+import { haptics } from './haptics';
 
 export type SoundCueName =
   | 'click'
@@ -185,6 +186,7 @@ class SoundEngine {
   }
 
   public playClick() {
+    haptics.tap();
     if (this.playCustomIfLoaded('click', 0.45)) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
@@ -202,6 +204,7 @@ class SoundEngine {
   }
 
   public playDiceRoll() {
+    haptics.diceRoll();
     if (this.playCustomIfLoaded('dice', 0.7)) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
@@ -227,6 +230,7 @@ class SoundEngine {
   }
 
   public playHop(stepIndex = 0) {
+    haptics.hop();
     if (this.playCustomIfLoaded('hop', 0.55)) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
@@ -290,6 +294,7 @@ class SoundEngine {
   }
 
   public playSkullRattle() {
+    haptics.skullRattle();
     if (this.playCustomIfLoaded('skull_rattle', 0.75)) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
@@ -310,6 +315,7 @@ class SoundEngine {
   }
 
   public playTrapTrigger(room: RoomId) {
+    haptics.trapImpact();
     const cueMap: Record<RoomId, SoundCueName> = {
       hall: 'axe_slam',
       library: 'bookcase',
@@ -394,6 +400,7 @@ class SoundEngine {
   }
 
   public playSpooked() {
+    haptics.spooked();
     if (this.playCustomIfLoaded('scream', 0.8)) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
@@ -459,6 +466,7 @@ class SoundEngine {
   }
 
   public playMagicItem() {
+    haptics.magicItem();
     if (this.playCustomIfLoaded('magic', 0.7)) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
@@ -479,6 +487,7 @@ class SoundEngine {
   }
 
   public playVictory() {
+    haptics.victory();
     if (this.playCustomIfLoaded('celebration', 0.85)) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
