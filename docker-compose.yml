@@ -1,7 +1,7 @@
 services:
   ghost-castle:
-    # For Portainer on Raspberry Pi, replace with your published GHCR image:
-    # image: ghcr.io/<your-github-username>/ghost-castle-3d:latest
+    # For Portainer on Raspberry Pi, uncomment the published GHCR image and remove `build`:
+    # image: ghcr.io/ahmadalfy/ghost-castle-3d:latest
     build:
       context: .
       dockerfile: Dockerfile
