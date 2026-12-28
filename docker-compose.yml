@@ -1,0 +1,14 @@
+services:
+  ghost-castle:
+    # For Portainer on Raspberry Pi, replace with your published GHCR image:
+    # image: ghcr.io/<your-github-username>/ghost-castle-3d:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ghost-castle-3d
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
