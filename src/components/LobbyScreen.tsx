@@ -25,6 +25,7 @@ import {
 import { CharacterAvatar, GameMode } from '../game/types';
 import { soundEngine } from '../game/soundEngine';
 import { BoardViewMode } from './SetupScreen';
+import { InstallPWABanner } from './InstallPWABanner';
 
 interface LobbyScreenProps {
   connected: boolean;
@@ -314,6 +315,8 @@ export const LobbyScreen: React.FC<LobbyScreenProps> = ({
               : 'Offline Mode — Pass-and-Play Available'}
           </div>
         </div>
+
+        <InstallPWABanner />
 
         {/* Crystal-clear Top Mode Switcher: Same Screen vs Multi-Device */}
         <div className="play-mode-banner">
